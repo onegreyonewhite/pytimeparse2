@@ -15,7 +15,6 @@ import os
 import sys
 import subprocess
 import fnmatch
-import codecs
 import gzip
 import shutil
 
@@ -49,12 +48,12 @@ is_build = (any([a for a in ['compile', 'bdist_wheel', 'bdist'] if a in sys.argv
 
 
 def get_discription(file_path='README.rst', folder=os.getcwd()):
-    with codecs.open("{}/{}".format(folder, file_path), 'r', encoding='utf-8') as readme:
+    with open("{}/{}".format(folder, file_path), 'r', encoding='utf-8') as readme:
         return readme.read()
 
 
 def load_requirements(file_name, folder=os.getcwd()):
-    with codecs.open(os.path.join(folder, file_name), 'r', encoding='utf-8')as req_file:
+    with open(os.path.join(folder, file_name), 'r', encoding='utf-8')as req_file:
         return req_file.read().strip().split('\n')
 
 
@@ -194,9 +193,9 @@ def minify_static_files(base_dir, files, exclude=None):
             if os.path.exists(fext_file):
                 if not any(filter(lambda fp: bool(fp.search(fext_file)), regex_exclude)):
                     func, subfunc = funcs
-                    with codecs.open(fext_file, 'r', encoding='utf-8') as static_file_fd:
+                    with open(fext_file, 'r', encoding='utf-8') as static_file_fd:
                         minified = func(static_file_fd.read(), subfunc)
-                    with codecs.open(fext_file, 'w', encoding='utf-8') as static_file_fd:
+                    with open(fext_file, 'w', encoding='utf-8') as static_file_fd:
                         static_file_fd.write(minified)
                     print('Minfied file {fext_file}.'.format(fext_file=fext_file))
                 with open(fext_file, 'rb') as f_in:
