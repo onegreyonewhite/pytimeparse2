@@ -124,6 +124,8 @@ def _all_digits(mdict, delta_class):
             delta += delta_class(seconds=MULTIPLIERS[time_type] * int(value, 10))
         elif value.replace('.', '', 1).isdigit():
             delta += delta_class(seconds=MULTIPLIERS[time_type] * float(value))
+        else:
+            raise ValueError('Invalid numeric time value: {!r}'.format(value))
 
     return delta
 
