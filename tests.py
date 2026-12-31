@@ -748,6 +748,23 @@ class MiscTests(unittest.TestCase):
     def test_strange(self):
         self.assertIsNone(timeparse.parse('1.1.1:22'))
 
+    def test_malformed_numeric_fields(self):
+        for unit in ('s', 'w', 'mo', 'y'):
+            for number in ('1.2.3', '2..3', '.'):
+                for prefix in ('', '1h '):
+                    value = prefix + number + unit
+                    with self.subTest(value=value):
+                        self.assertIsNone(timeparse.parse(value))
+                        with self.assertRaises(ValueError):
+                            timeparse.parse(value, raise_exception=True)
+
+    def test_valid_decimal_fields(self):
+        for value, expected in (
+                ('1.2s', 1.2), ('1h .5s', 3600.5), ('1.s', 1),
+                ('1.5w', 907200), ('1.5mo', 3888000), ('1.5y', 47304000)):
+            with self.subTest(value=value):
+                self.assertEqual(timeparse.parse(value), expected)
+
     def test_doctest(self):
         """Run timeparse doctests."""
         self.assertTrue(doctest.testmod(timeparse, raise_on_error=True))
